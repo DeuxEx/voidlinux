@@ -3,9 +3,9 @@ xbps-install mc
 mkdir -p .config/mc/
 mkdir -p /root/.config/mc/
 
+#run as root in user folder
 
-
-tee .config/mc/ini << 'EOF'
+tee .config/mc/ini /root/.config/mc/ini << 'EOF'
 [Midnight-Commander]
 verbose=true
 shell_patterns=true
@@ -158,9 +158,7 @@ EOF
 
 
 
-
-
-tee .config/mc/mc.ext.ini << 'EOF'
+tee .config/mc/mc.ext.ini /root/.config/mc/mc.ext.ini << 'EOF'
 # Midnight Commander 4.0 extension file
 #
 # Warning: The structure of this file has been completely changed with the version 4.0!
