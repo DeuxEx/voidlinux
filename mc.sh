@@ -91,11 +91,11 @@ editor_backup_extension=~
 editor_filesize_threshold=64M
 editor_stop_format_chars=-+*\\,.;:&>
 mcview_eof=
-skin=default
+skin=modarin256root
 
 [Layout]
 output_lines=0
-left_panel_size=106
+left_panel_size=95
 top_panel_size=0
 message_visible=true
 keybar_visible=true
@@ -147,9 +147,9 @@ select_flags=6
 
 [Panelize]
 Modified git files=git ls-files --modified
+Find *.orig after patching=find . -name \\*.orig -print
 Find SUID and SGID programs=find . \\( \\( -perm -04000 -a -perm /011 \\) -o \\( -perm -02000 -a -perm /01 \\) \\) -print
 Find rejects after patching=find . -name \\*.rej -print
-Find *.orig after patching=find . -name \\*.orig -print
 EOF
 
 
