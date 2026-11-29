@@ -40,41 +40,70 @@ setprompt() {
 
 
 
-echo "Checking users..."
+checkusers(){
+    echo "Checking users..."
 
-# Loop through the array properly
-for dir in "${allusers[@]}"; do
+    # Loop through the array properly
+    for dir in "${allusers[@]}"; do
 
-    # Strip the '/home/' prefix and trailing '/' to get just the username
-    user=$(basename "$dir")
-    echo "$user"
-
-
-    file=/home/$user/.bashrc
+        # Strip the '/home/' prefix and trailing '/' to get just the username
+        user=$(basename "$dir")
+        echo "$user"
 
 
-    if [ -f "$file" ]; then
-        echo "File exists!"
+        file=/home/$user/.bashrc
 
 
-            # Capture the echoed output into a variable
-            result=$(findpatterns "$file")
+        if [ -f "$file" ]; then
+                echo "File exists!"
 
-            # Check the exit status ($?) to see if it succeeded
-            if [ $? -eq 0 ]; then
-                echo "pattern already found"
-            else
-                echo "pattern not found"
-                setprompt "$user"
-            fi
+                # Capture the echoed output into a variable
+                result=$(findpatterns "$file")
+
+                # Check the exit status ($?) to see if it succeeded
+                if [ $? -eq 0 ]; then
+                    echo "pattern already found"
+                else
+                    echo "pattern not found"
+                    setprompt "$user"
+                fi
+
+        else
+            echo "File does not exist."
+        fi
+
+    done
+}
 
 
-    else
-        echo "File does not exist."
-    fi
-
-done
 
 
-echo "Also setting prompt for root"
-setprompt "root"
+checkroot(){
+    echo "Checking root..."
+
+        file=/root/.bashrc
+
+
+        if [ -f "$file" ]; then
+                echo "File exists!"
+
+                # Capture the echoed output into a variable
+                result=$(findpatterns "$file")
+
+                # Check the exit status ($?) to see if it succeeded
+                if [ $? -eq 0 ]; then
+                    echo "pattern already found"
+                else
+                    echo "pattern not found"
+                    setprompt "root"
+                fi
+
+        else
+            echo "File does not exist."
+        fi
+}
+
+
+
+checkusers
+checkroot
