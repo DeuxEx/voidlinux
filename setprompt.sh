@@ -1,7 +1,7 @@
     # Populate an array with the directory names inside /home/
     allusers=(/home/*/)
 
-    # variable fonts, one standard and one for export usage
+    # variable prompts, one standard and one for export usage
     var1="PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\\$ '"
     var2="export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\\$ '"
 
